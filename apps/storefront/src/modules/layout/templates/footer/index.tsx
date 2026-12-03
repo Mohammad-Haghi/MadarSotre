@@ -1,3 +1,4 @@
+import { formatYear } from "@lib/util/date"
 import { Link } from "@i18n/navigation"
 import { getTranslations } from "next-intl/server"
 import { listCategories } from "@lib/data/categories"
@@ -122,7 +123,7 @@ export default async function Footer() {
         <div className="content-container flex w-full mb-6 justify-between items-center pt-4 text-ui-fg-muted">
           <span className="txt-medium">
             {t("copyright", {
-              year: new Date().getFullYear(),
+              year: formatYear(),
               siteName: SITE_NAME,
             })}
           </span>

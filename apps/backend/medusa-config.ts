@@ -130,6 +130,9 @@ module.exports = defineConfig({
       },
     },
     ...(useRedis ? redisModules : []),
-    ...(useS3 ? [s3Module] : []),
+    ...(useS3 ? [s3Module] : [{
+      resolve: "@medusajs/medusa/file",
+      options: { providers: [{ resolve: "@medusajs/medusa/file-local", id: "local", options: { private_upload_dir: "private-uploads" } }] },
+    }]),
   ],
 });

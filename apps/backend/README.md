@@ -82,6 +82,12 @@ You use Persian throughout the Admin, including login and profile settings. The 
 
 You enter Persian product names and descriptions in the catalog. Interface language settings do not translate stored catalog content or transactional emails.
 
+## Admin Notifications
+
+You see API failures in Persian toasts at the top of the screen. Expired sessions offer a sign-in action. You see a modal when a page cannot load, with actions to retry or return to Orders. Form validation stays beside its field. You keep shared messages in `src/admin/lib/error-message.ts` and notifications in `src/admin/lib/notifications.ts`.
+
+You apply the same feedback to native Medusa pages through `src/admin-config/persian.ts`. Check the login and error boundary adapters when you upgrade Medusa. You keep technical errors out of the interface.
+
 ## Local Font
 
 You use the bundled IRANSansX variable web font for interface text and controls. You keep its font file in `src/admin/assets/fonts` and its CSS in `src/admin/styles.css`. Vite bundles the font with the Admin.
@@ -103,3 +109,31 @@ Customers sign in with a username and password. You open the customer account cr
 Usernames accept 3 to 64 letters, digits, dots, hyphens or underscores. The backend trims and normalizes usernames and ignores letter case. You keep customer email addresses for order communication. Customers contact you for an account or a password reset. Admin staff continue to sign in with email and password.
 
 You can verify username login, credential changes and validation with `npx medusa exec ./src/migration-scripts/check-username-auth.ts` from `apps/backend`. The script creates temporary customers and removes them afterward.
+
+
+## Pickup Orders And Receipt Approval
+
+You review pickup orders and private bank receipts in the payment section of `/app/orders` or at `/app/bank-orders`. You filter by username, phone and status. Approval captures the manual payment and records the approving admin and time. The fourth status, عدم نیاز به پرداخت, has no transition yet.
+
+You add username, phone and payment status filters from the table's filter menu. Both pages use Medusa's DataTable with compact status chips and pagination. You clear individual filters or clear them all from the filter bar.
+
+You reuse `src/admin/components/status-chip` for compact Admin labels. It uses Medusa's smallest Badge with rounded corners, theme colors and no status dot. You use `src/admin/components/payment-status-chip` for shared payment labels in tables and order details.
+
+### Phone Order Review
+
+You open `/app/bank-orders` from the Admin menu under **بررسی و تحویل سفارش‌ها**. You can also open it from **نمای ساده سفارش‌ها** on the Orders page. On phones, you see order cards instead of a wide table. You open **جستجو و فیلتر** to search by username or mobile number, select a payment status or refresh the list. The controls stay in a drawer so the orders remain visible. The list refreshes every minute.
+
+You tap **مشاهده کالاها و پرداخت** to see product names, variants, quantities, the pickup location and payment information. You can call the customer or open the receipt image. You compare the receipt with the bank deposit before confirming payment. You confirm the approval in a separate dialog.
+
+You open **جزئیات کامل و ثبت تحویل** to record fulfillment through Medusa's order details. Payment approval does not record product handover. You check existing delivery records before handing over products. This interface uses your existing Admin account permissions and does not create a restricted employee role.
+
+On phones, the full order details page stacks product, payment and fulfillment rows. Long names, codes and contact information wrap within their sections. You keep the mobile overrides in `src/admin/styles.css`, scoped to the order details marker in `src/admin/widgets/bank-order.tsx`.
+
+You keep a manual fulfillment option for every shipping profile you sell. The pickup endpoint reuses those options with a zero fee and the selected pickup location. You keep your configured File Module storage persistent. Local storage keeps private receipts in `private-uploads`, outside the public static directory. Receipt uploads use private access and authenticated receipt endpoints. You configure private object access when you use S3.
+
+You use authenticated `POST /store/pickup-orders` to complete an owned cart and `POST /store/order-payments/:id` to submit a base64 image and tracking code. You review orders through `GET /admin/bank-orders` and approve with `POST /admin/bank-orders/:id/approve`.
+
+
+## Shamsi Date Display
+
+You see dates in the Persian calendar. You keep database timestamps, API values and date filter requests in their original format. You also use the Persian calendar in Admin date pickers and date tooltips.

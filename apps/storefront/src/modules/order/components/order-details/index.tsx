@@ -56,7 +56,7 @@ const OrderDetails = async ({
             kind="fulfillment"
             status={order.fulfillment_status}
           />
-          <OrderStatusBadge kind="payment" status={order.payment_status} />
+          {!order.metadata?.bank_payment_status && <OrderStatusBadge kind="payment" status={order.payment_status} />}
         </div>
       )}
     </div>

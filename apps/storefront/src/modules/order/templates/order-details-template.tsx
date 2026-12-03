@@ -1,3 +1,4 @@
+import BankPayment from "@modules/order/components/bank-payment"
 import type { HttpTypes } from "@medusajs/types"
 import { Heading } from "@medusajs/ui"
 import { Link } from "@i18n/navigation"
@@ -23,7 +24,7 @@ const OrderDetailsTemplate = async ({ order }: OrderDetailsTemplateProps) => {
   const tp = await getTranslations("PaymentDetails")
   const to = await getTranslations("OrderSummary")
 
-  const hasPayment = Boolean(order.payment_collections?.[0]?.payments?.[0])
+  const hasPayment = !order.metadata?.bank_payment_status && Boolean(order.payment_collections?.[0]?.payments?.[0])
 
   return (
     <div className="flex flex-col gap-y-8" data-testid="order-details-container">
@@ -55,6 +56,7 @@ const OrderDetailsTemplate = async ({ order }: OrderDetailsTemplateProps) => {
         <OrderSummary order={order} />
       </OrderSection>
 
+      <BankPayment order={order} />
       <OrderSection title={ts("heading")}>
         <ShippingDetails order={order} />
       </OrderSection>

@@ -51,8 +51,8 @@
 
 Everything the official [Medusa DTC Starter](https://github.com/medusajs/dtc-starter) ships, plus:
 
-- **Conversion-focused checkout** – contacts, address, shipping, and payment open as sheets over one screen, with cart totals and promotion codes alongside. The design borrows from the [Yandex KIT](https://kit.yandex.ru) checkout, and every field can be removed or added.
-- **Address autocomplete** – the address field suggests options as you type and fills in postal code, city, and region. [DaData](https://dadata.ru/?ref=276331) ships built in, any other provider plugs into the same interface, and the buyer can always switch to manual entry. See [Set Up Address Autocomplete](https://docs.gorgojs.com/tools/medusa-dtc-starter/setup-address-autocomplete).
+- **Pickup checkout**. You sign in, select a pickup location and finalize your order before payment. You collect products at Golestan or Sayami.
+- **Bank receipt payments**. You submit a receipt image and tracking code from your account orders. You review and approve receipts in Admin with username, phone and status filters.
 - **Full localization** – [a Persian storefront](apps/storefront/src/i18n/config.ts) with RTL support, [Iran as the only seeded country](apps/backend/src/migration-scripts/data/regions/json) for sales regions, each with its own currency and shipping options, and [emails in all 36 languages](apps/backend/src/emails/i18n/messages).
 - **Iran region** ? you shop in Iran using the Iranian rial. The storefront always selects Iran, including when you visit from another country.
 - **Catalog search** – instant product search with highlighted matches, ready to swap for a dedicated engine such as [Meilisearch](https://www.meilisearch.com/).
@@ -225,3 +225,10 @@ You manage product names and descriptions in Medusa Admin. The demo seed include
 You use Persian as the only storefront and Admin interface language and Iran as the only sales region. Fresh databases seed Persian and the Iranian rial.
 
 For an existing database, run `npm run configure:persian` from `apps/backend`. This removes other regions and catalog locales, restricts store currencies to the Iranian rial, and adds Persian catalog translations. Restart both apps afterward.
+
+
+## Pickup Orders And Bank Receipts
+
+You finalize signed-in customer orders by selecting گلستان or صیامی at checkout. You collect no payment at checkout and charge no pickup fee. Customers submit a JPEG, PNG or WebP bank receipt up to 5 MB and a tracking code from their account orders.
+
+You filter payment statuses, usernames and phone numbers in the payment section of `/app/orders` in Admin. You also review the same payment table at `/app/bank-orders`. You filter by username, phone and payment status, open private receipt images and approve receipts. Orders move from در انتظار پرداخت to در انتظار تایید on receipt submission, then to پرداخت شده on approval. You reserve عدم نیاز به پرداخت for a future flow.

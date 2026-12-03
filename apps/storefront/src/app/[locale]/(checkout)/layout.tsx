@@ -1,3 +1,4 @@
+import { formatYear } from "@lib/util/date"
 import { retrieveCustomer } from "@lib/data/customer"
 import { SITE_NAME } from "@lib/util/env"
 import { ArrowLeft, UserMini } from "@medusajs/icons"
@@ -81,7 +82,7 @@ export default async function CheckoutLayout({
           </Link>
           <span className="text-base font-light text-ui-fg-subtle">
             {t("copyright", {
-              year: new Date().getFullYear(),
+              year: formatYear(),
               siteName: SITE_NAME,
             })}
           </span>

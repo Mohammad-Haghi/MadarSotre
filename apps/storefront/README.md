@@ -53,7 +53,7 @@ Copy [`.env.template`](.env.template) to `.env.local`. `NEXT_PUBLIC_MEDUSA_PUBLI
 | `NEXT_PUBLIC_MEDUSA_BACKEND_URL` | Backend base URL | `http://localhost:9000` |
 | `NEXT_PUBLIC_DEFAULT_REGION` | You use Iran (`ir`) as the only country. The storefront always selects Iran | `ir` |
 | `NEXT_PUBLIC_BASE_URL` | Storefront base URL, used for absolute URLs in metadata, the sitemap, and `llms.txt` | `https://localhost:8000` |
-| `NEXT_PUBLIC_SITE_NAME` | Store name in the header, footer, checkout, `schema.org` markup, and `llms.txt` | `فروشگاه مادر` |
+| `NEXT_PUBLIC_SITE_NAME` | Store name in the header, footer, checkout, `schema.org` markup, and `llms.txt` | `گلستان مادر` |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 measurement ID, `G-XXXXXXXXXX`. Leave empty to ship no analytics at all | — |
 | `NEXT_PUBLIC_STRIPE_KEY` | Stripe publishable key, only needed when paying through Stripe | — |
 | `NEXT_PUBLIC_MEDUSA_PAYMENTS_PUBLISHABLE_KEY` | Medusa Cloud Payments publishable key, used when `NEXT_PUBLIC_STRIPE_KEY` is empty | — |
@@ -103,3 +103,13 @@ Usernames accept 3 to 64 letters, digits, dots, hyphens or underscores. The back
 ## Storefront Theme
 
 You use an emerald, gold and ivory theme throughout the storefront. You set shared Medusa color tokens in `src/styles/globals.css` and the neutral palette in `tailwind.config.js`. The header, footer, mobile navigation and checkout header share the `store-chrome` class. Product previews use `store-product-card`. You edit the homepage banner text in the `Hero` section of `messages/fa.json`.
+
+
+## Pickup Orders And Bank Payments
+
+You sign in before placing a pickup order. You select گلستان or صیامی and finalize without paying. You open your account orders and select پرداخت to submit a bank receipt and کد پیگیری. You upload JPEG, PNG or WebP images up to 5 MB. Your order waits for admin approval after submission and shows پرداخت شده after approval.
+
+
+## Shamsi Date Display
+
+You see dates in the Persian calendar. You keep database timestamps, API values and date filter requests in their original format. You use the same calendar for order dates, payment dates and delivery estimates.

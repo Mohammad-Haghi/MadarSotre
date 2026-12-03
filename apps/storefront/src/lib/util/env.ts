@@ -11,7 +11,7 @@ export const DEFAULT_REGION = "ir"
  * `messages/*.json`.
  */
 export const SITE_NAME =
-  process.env.NEXT_PUBLIC_SITE_NAME || "فروشگاه مادر"
+  process.env.NEXT_PUBLIC_SITE_NAME || "گلستان مادر"
 
 /**
  * GA4 measurement ID. Analytics is skipped entirely when it is unset, which is

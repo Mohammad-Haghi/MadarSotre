@@ -1,5 +1,6 @@
 "use client"
 
+import { formatYear } from "@lib/util/date"
 import { Popover, PopoverPanel, Transition, PopoverButton } from "@headlessui/react"
 import useScrollLock from "@lib/hooks/use-scroll-lock"
 import { SITE_NAME } from "@lib/util/env"
@@ -90,7 +91,7 @@ const SideMenu = () => {
                     <div className="flex flex-col gap-y-6">
                       <Text className="flex justify-between txt-compact-small">
                         {t("SideMenu.copyright", {
-                          year: new Date().getFullYear(),
+                          year: formatYear(),
                           siteName: SITE_NAME,
                         })}
                       </Text>

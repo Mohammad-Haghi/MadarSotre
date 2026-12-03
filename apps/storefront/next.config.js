@@ -28,6 +28,7 @@ const nextConfig = {
   // Lighthouse diagnostics resolve to real source.
   productionBrowserSourceMaps: true,
   experimental: {
+    serverActions: { bodySizeLimit: "8mb" },
     // Rewrites barrel imports into per-component deep imports so the client
     // bundle only carries the primitives we actually use, not the whole kit.
     // "radix-ui" is a single barrel re-exporting every primitive; @medusajs/ui
