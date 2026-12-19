@@ -2,6 +2,7 @@
 node_modules
 .pnp
 .pnp.js
+/.idea
 
 # Yarn 2+
 .yarn/*
