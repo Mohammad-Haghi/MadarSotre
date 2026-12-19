@@ -1,0 +1,158 @@
+name: Deploy shop
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-shop-production
+  cancel-in-progress: false
+
+env:
+  SHOP_HOST: 94.232.172.98
+  SHOP_PORT: "2222"
+  SHOP_USER: shopdev
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.11.1
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Set release name
+        run: |
+          RELEASE="v$(date -u +%Y%m%dT%H%M%SZ)-${GITHUB_SHA::7}"
+          echo "RELEASE=$RELEASE" >> "$GITHUB_ENV"
+          echo "$RELEASE" > apps/storefront/public/deploy-version.txt
+          echo "Release: $RELEASE"
+
+      - name: Build backend
+        env:
+          NODE_ENV: production
+          DATABASE_URL: postgres://shop@127.0.0.1:5432/medusa_dtc_starter
+          JWT_SECRET: build-placeholder
+          COOKIE_SECRET: build-placeholder
+          INTEGRATION_ENCRYPTION_KEY: build-placeholder
+          REVALIDATE_SECRET: build-placeholder
+          STORE_CORS: https://shop.ebadollah.com
+          ADMIN_CORS: https://shop.ebadollah.com
+          AUTH_CORS: https://shop.ebadollah.com
+          STOREFRONT_URL: https://shop.ebadollah.com
+          MEDUSA_STATIC_URL: https://shop.ebadollah.com/static
+        run: pnpm --filter @dtc/gorgo-medusa-backend build
+
+      - name: Build storefront
+        env:
+          NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY }}
+          NEXT_PUBLIC_MEDUSA_BACKEND_URL: https://shop.ebadollah.com/medusa
+          NEXT_PUBLIC_BASE_URL: https://shop.ebadollah.com
+          NEXT_PUBLIC_SITE_NAME: "فروشگاه عبادالله"
+          NEXT_PUBLIC_DEFAULT_REGION: ir
+          NEXT_IMAGE_UNOPTIMIZED: "true"
+        run: pnpm --filter @dtc/gorgo-medusa-storefront build
+
+      - name: Package release
+        run: |
+          tar -czf /tmp/release.tar.gz \
+            --exclude='./node_modules' \
+            --exclude='./apps/backend/node_modules' \
+            --exclude='./apps/storefront/node_modules' \
+            --exclude='./apps/backend/.medusa/types' \
+            --exclude='./apps/storefront/.next/cache' \
+            --exclude='./apps/storefront/.next/standalone' \
+            --exclude='./apps/storefront/.next/diagnostics' \
+            --exclude='./.git' \
+            --exclude='./.github' \
+            --exclude='./.idea' \
+            -C . .
+          ls -lh /tmp/release.tar.gz
+
+      - name: Configure SSH
+        env:
+          SHOP_SSH_PRIVATE_KEY: ${{ secrets.SHOP_SSH_PRIVATE_KEY }}
+          SHOP_KNOWN_HOSTS: ${{ secrets.SHOP_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SHOP_SSH_PRIVATE_KEY" > ~/.ssh/shop_key
+          chmod 600 ~/.ssh/shop_key
+          printf '%s\n' "$SHOP_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+          cat >> ~/.ssh/config <<EOF
+          Host shop-server
+            HostName $SHOP_HOST
+            Port $SHOP_PORT
+            User $SHOP_USER
+            IdentityFile ~/.ssh/shop_key
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+            UserKnownHostsFile ~/.ssh/known_hosts
+            ServerAliveInterval 15
+          EOF
+          chmod 600 ~/.ssh/config
+
+      - name: Upload, activate, and verify
+        run: |
+          set -euo pipefail
+
+          PREV=$(ssh shop-server 'run readlink /shop/current' | sed 's#.*/##')
+          echo "PREV=$PREV" >> "$GITHUB_ENV"
+          echo "Previous release: $PREV"
+
+          ssh shop-server "run mkdir -p /shop/releases/$RELEASE/app"
+          cat /tmp/release.tar.gz | ssh shop-server "run tar -xzf - -C /shop/releases/$RELEASE/app"
+
+          if ! ssh shop-server "run sh /shop/releases/$RELEASE/app/deploy/finalize-release.sh $RELEASE $PREV"; then
+            echo "::error::Release preparation failed; removing $RELEASE"
+            ssh shop-server "run rm -rf /shop/releases/$RELEASE" || true
+            exit 1
+          fi
+
+          ssh shop-server "activate $RELEASE"
+          ssh shop-server restart
+
+          ok=0
+          for i in $(seq 1 45); do
+            version=$(curl -fsS --max-time 10 https://shop.ebadollah.com/deploy-version.txt 2>/dev/null || true)
+            if [ "$version" = "$RELEASE" ]; then
+              code=$(curl -sS -o /tmp/home.html -w '%{http_code}' --max-time 15 -L https://shop.ebadollah.com/ || true)
+              if [ "$code" = "200" ]; then
+                ok=1
+                break
+              fi
+            fi
+            sleep 4
+          done
+
+          if [ "$ok" != "1" ]; then
+            echo "::error::Deployment of $RELEASE failed verification; rolling back to $PREV"
+            ssh shop-server logs | tail -80 || true
+            ssh shop-server stop || true
+            ssh shop-server "activate $PREV" || true
+            ssh shop-server start || true
+            exit 1
+          fi
+
+          echo "Deployed $RELEASE and verified https://shop.ebadollah.com/"
