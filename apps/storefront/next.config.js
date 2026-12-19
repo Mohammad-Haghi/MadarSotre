@@ -64,7 +64,10 @@ const nextConfig = {
     },
   },
   images: {
-    unoptimized: false,
+    // The optimizer fetches remote images from the Next.js server. Build with
+    // NEXT_IMAGE_UNOPTIMIZED=true when that server has no outbound network, so
+    // the browser loads the original image URLs directly.
+    unoptimized: process.env.NEXT_IMAGE_UNOPTIMIZED === "true",
     remotePatterns: [
       {
         protocol: "http",

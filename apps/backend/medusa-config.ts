@@ -132,7 +132,19 @@ module.exports = defineConfig({
     ...(useRedis ? redisModules : []),
     ...(useS3 ? [s3Module] : [{
       resolve: "@medusajs/medusa/file",
-      options: { providers: [{ resolve: "@medusajs/medusa/file-local", id: "local", options: { private_upload_dir: "private-uploads" } }] },
+      options: {
+        providers: [{
+          resolve: "@medusajs/medusa/file-local",
+          id: "local",
+          options: {
+            private_upload_dir: process.env.MEDUSA_PRIVATE_UPLOAD_DIR || "private-uploads",
+            upload_dir: process.env.MEDUSA_STATIC_DIR || undefined,
+            // URLs returned for uploaded files are built from this base. Set
+            // MEDUSA_STATIC_URL to the public origin when a proxy fronts the API.
+            backend_url: process.env.MEDUSA_STATIC_URL || "http://localhost:9000/static",
+          },
+        }],
+      },
     }]),
   ],
 });

@@ -200,9 +200,20 @@ export const seedTranslations = async (container: MedusaContainer) => {
     );
   }
 
-  logger.info(`Prepared ${translations.length} translations.`);
+  // The seed and the Persian-only migration script both call this helper, and
+  // the second run must not try to create translations that already exist.
+  const existingTranslations = await translationModuleService.listTranslations({}, { take: null });
+  const existingKeys = new Set(
+    existingTranslations.map((t) => `${t.reference}:${t.reference_id}:${t.locale_code}`),
+  );
+  const pending = translations.filter(
+    (t) => !existingKeys.has(`${t.reference}:${t.reference_id}:${t.locale_code}`),
+  );
+
+  logger.info(`Prepared ${translations.length} translations, ${pending.length} new.`);
+  if (!pending.length) return;
 
   await createTranslationsWorkflow(container).run({
-    input: { translations },
+    input: { translations: pending },
   });
 };
