@@ -3,6 +3,7 @@
 import { Button } from "@medusajs/ui"
 import { useMemo } from "react"
 
+import BankPayment from "@modules/order/components/bank-payment"
 import OrderStatusBadge from "@modules/order/components/order-status"
 import Thumbnail from "@modules/products/components/thumbnail"
 import { Link } from "@i18n/navigation"
@@ -45,7 +46,7 @@ const OrderCard = ({ order }: OrderCardProps) => {
           {tc("orderNumber", { id: order.display_id ?? order.id })}
         </span>
         <OrderStatusBadge kind="fulfillment" status={order.fulfillment_status} />
-        <OrderStatusBadge kind="payment" status={order.payment_status} />
+        {!order.metadata?.bank_payment_status && <OrderStatusBadge kind="payment" status={order.payment_status} />}
       </div>
 
       <div className="flex items-center divide-x rtl:divide-x-reverse divide-ui-border-base txt-small text-ui-fg-subtle">
@@ -97,6 +98,7 @@ const OrderCard = ({ order }: OrderCardProps) => {
         )}
       </div>
 
+      <BankPayment order={order} compact />
       <div className="flex justify-end">
         <Link href={`/account/orders/details/${order.id}`}>
           <Button data-testid="order-details-link" variant="secondary">

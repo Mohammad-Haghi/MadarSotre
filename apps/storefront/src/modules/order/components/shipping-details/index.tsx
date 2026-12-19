@@ -13,7 +13,10 @@ const ShippingDetails = async ({ order }: ShippingDetailsProps) => {
   const t = await getTranslations("ShippingDetails")
   const locale = await getLocale()
 
-  const addressLines = formatAddressLines(order.shipping_address)
+  const pickupLocation = order.metadata?.pickup_location
+  const addressLines = pickupLocation
+    ? [String(pickupLocation)]
+    : formatAddressLines(order.shipping_address)
   const contactLines = [order.shipping_address?.phone, order.email].filter(
     Boolean
   ) as string[]
@@ -41,8 +44,8 @@ const ShippingDetails = async ({ order }: ShippingDetailsProps) => {
         label={t("shippingAddress")}
         data-testid="shipping-address-summary"
       >
-        {addressLines.map((line) => (
-          <span key={line}>{line}</span>
+        {addressLines.map((line, index) => (
+          <span key={`address-${index}`}>{line}</span>
         ))}
       </OrderDetailColumn>
 
@@ -50,8 +53,8 @@ const ShippingDetails = async ({ order }: ShippingDetailsProps) => {
         label={t("contact")}
         data-testid="shipping-contact-summary"
       >
-        {contactLines.map((line) => (
-          <span key={line}>{line}</span>
+        {contactLines.map((line, index) => (
+          <span key={`contact-${index}`}>{line}</span>
         ))}
       </OrderDetailColumn>
 

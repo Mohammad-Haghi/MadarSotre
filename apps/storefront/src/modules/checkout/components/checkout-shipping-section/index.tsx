@@ -96,6 +96,7 @@ export default function CheckoutShippingSection({
   const deliveryDateFormatter = useMemo(
     () =>
       new Intl.DateTimeFormat(locale, {
+        calendar: "persian",
         day: "numeric",
         month: "long",
       }),
@@ -115,6 +116,7 @@ export default function CheckoutShippingSection({
     }
 
     return new Intl.DateTimeFormat(locale, {
+      calendar: "persian",
       day: "numeric",
       month: "long",
     }).format(startDate) + ` – ${formatDeliveryDate(maxDaysFromNow)}`

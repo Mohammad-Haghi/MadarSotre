@@ -1,3 +1,4 @@
+import BankPayment from "@modules/order/components/bank-payment"
 import { Heading, Text } from "@medusajs/ui"
 import { cookies as nextCookies } from "next/headers"
 
@@ -29,7 +30,7 @@ export default async function OrderCompletedTemplate({
   const locale = await getLocale()
 
   const isOnboarding = cookies.get("_medusa_onboarding")?.value === "true"
-  const hasPayment = Boolean(order.payment_collections?.[0]?.payments?.[0])
+  const hasPayment = !order.metadata?.bank_payment_status && Boolean(order.payment_collections?.[0]?.payments?.[0])
 
   return (
     <div className="content-container max-w-4xl py-12 flex flex-col gap-y-8">
@@ -57,7 +58,8 @@ export default async function OrderCompletedTemplate({
           <OrderSummary order={order} />
         </OrderSection>
 
-        <OrderSection title={ts("heading")}>
+        <BankPayment order={order} />
+      <OrderSection title={ts("heading")}>
           <ShippingDetails order={order} />
         </OrderSection>
 

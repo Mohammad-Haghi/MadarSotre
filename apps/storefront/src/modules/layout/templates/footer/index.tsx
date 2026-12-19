@@ -1,3 +1,4 @@
+import { formatYear } from "@lib/util/date"
 import { Link } from "@i18n/navigation"
 import { getTranslations } from "next-intl/server"
 import { listCategories } from "@lib/data/categories"
@@ -15,7 +16,7 @@ export default async function Footer() {
   const { collections } = await listCollections()
 
   return (
-    <footer className="border-t border-ui-border-base w-full bg-white">
+    <footer className="store-chrome store-footer w-full">
       <div className="content-container flex flex-col w-full">
         <div className="flex flex-col gap-y-8 md:flex-row md:items-start md:justify-between py-10 lg:py-20">
           <div>
@@ -122,7 +123,7 @@ export default async function Footer() {
         <div className="content-container flex w-full mb-6 justify-between items-center pt-4 text-ui-fg-muted">
           <span className="txt-medium">
             {t("copyright", {
-              year: new Date().getFullYear(),
+              year: formatYear(),
               siteName: SITE_NAME,
             })}
           </span>

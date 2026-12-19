@@ -1,3 +1,4 @@
+import { formatYear } from "@lib/util/date"
 import { retrieveCustomer } from "@lib/data/customer"
 import { SITE_NAME } from "@lib/util/env"
 import { ArrowLeft, UserMini } from "@medusajs/icons"
@@ -23,7 +24,7 @@ export default async function CheckoutLayout({
 
   return (
     <div className="min-h-screen bg-ui-bg-base flex flex-col">
-      <header className="border-b border-ui-border-base bg-ui-bg-base sticky top-0 z-40">
+      <header className="store-chrome border-b border-ui-border-base bg-ui-bg-base sticky top-0 z-40">
         <div className="flex items-center content-container py-3 h-16">
           <div className="flex flex-1 items-center">
             <Link
@@ -81,7 +82,7 @@ export default async function CheckoutLayout({
           </Link>
           <span className="text-base font-light text-ui-fg-subtle">
             {t("copyright", {
-              year: new Date().getFullYear(),
+              year: formatYear(),
               siteName: SITE_NAME,
             })}
           </span>

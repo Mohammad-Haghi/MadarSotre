@@ -10,7 +10,7 @@ const CheckoutTotals = ({ cart }: { cart: HttpTypes.StoreCart }) => {
   const locale = useLocale()
   const { isCartUpdating } = useCartUpdate()
 
-  const { currency_code, total, item_subtotal, shipping_subtotal } = cart
+  const { currency_code, total, item_subtotal, shipping_total } = cart
   // The Store API calculates and returns `discount_subtotal`, but `StoreCart`
   // in @medusajs/types 2.19.0 declares only `discount_total`, which folds in
   // the tax portion of the discount. Read the field the API actually sends.
@@ -25,16 +25,18 @@ const CheckoutTotals = ({ cart }: { cart: HttpTypes.StoreCart }) => {
         <div className="flex items-center justify-between">
           <span>{t("itemsCount", { count: itemCount })}</span>
           <span data-testid="cart-subtotal">
-            {convertToLocale({ amount: item_subtotal ?? 0, currency_code, locale })}
+            {convertToLocale({
+              amount: item_subtotal ?? 0,
+              currency_code,
+              locale,
+            })}
           </span>
         </div>
 
         <div className="flex items-center justify-between">
           <span>{t("shippingCost")}</span>
           <span data-testid="cart-shipping">
-            {cart.shipping_methods?.length
-              ? convertToLocale({ amount: shipping_subtotal ?? 0, currency_code, locale })
-              : "—"}
+            {convertToLocale({ amount: 0, currency_code, locale })}
           </span>
         </div>
 
@@ -45,7 +47,12 @@ const CheckoutTotals = ({ cart }: { cart: HttpTypes.StoreCart }) => {
               className="text-ui-fg-interactive"
               data-testid="cart-discount"
             >
-              - {convertToLocale({ amount: discount_subtotal, currency_code, locale })}
+              -{" "}
+              {convertToLocale({
+                amount: discount_subtotal,
+                currency_code,
+                locale,
+              })}
             </span>
           </div>
         )}
@@ -65,7 +72,11 @@ const CheckoutTotals = ({ cart }: { cart: HttpTypes.StoreCart }) => {
             className="txt-xlarge-plus text-ui-fg-base"
             data-testid="cart-total"
           >
-            {convertToLocale({ amount: total ?? 0, currency_code, locale })}
+            {convertToLocale({
+              amount: (total ?? 0) - (shipping_total ?? 0),
+              currency_code,
+              locale,
+            })}
           </span>
         )}
       </div>

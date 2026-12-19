@@ -4,25 +4,30 @@ type FormatDateParams = {
   dateStyle?: Intl.DateTimeFormatOptions["dateStyle"]
 }
 
-/**
- * Renders a date in the language the page is served in. `toDateString()` and a
- * bare `toLocaleString()` both ignore that language and fall back to whatever
- * the runtime defaults to, which is how "Sun Aug 30 2026" ends up on a Russian
- * page, so every date the storefront shows goes through here.
- */
+export const formatYear = (date: Date = new Date()) =>
+  new Intl.DateTimeFormat("fa-IR", {
+    calendar: "persian",
+    year: "numeric",
+  }).format(date)
+
+/** You display Shamsi dates while keeping the original timestamp unchanged. */
 export const formatDate = ({
   date,
-  locale = "en-US",
+  locale = "fa-IR",
   dateStyle = "long",
 }: FormatDateParams) => {
-  return new Intl.DateTimeFormat(locale, { dateStyle }).format(new Date(date))
+  return new Intl.DateTimeFormat(locale, {
+    calendar: "persian",
+    dateStyle,
+  }).format(new Date(date))
 }
 
 export const formatDateTime = ({
   date,
-  locale = "en-US",
+  locale = "fa-IR",
 }: Omit<FormatDateParams, "dateStyle">) => {
   return new Intl.DateTimeFormat(locale, {
+    calendar: "persian",
     dateStyle: "medium",
     timeStyle: "short",
   }).format(new Date(date))
