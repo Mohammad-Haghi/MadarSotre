@@ -96,11 +96,23 @@ jobs:
           SHOP_SSH_PRIVATE_KEY: ${{ secrets.SHOP_SSH_PRIVATE_KEY }}
           SHOP_KNOWN_HOSTS: ${{ secrets.SHOP_KNOWN_HOSTS }}
         run: |
+          if [ -z "$SHOP_SSH_PRIVATE_KEY" ]; then
+            echo "::error::Repository secret SHOP_SSH_PRIVATE_KEY is not set."
+            exit 1
+          fi
+          if [ -z "$SHOP_KNOWN_HOSTS" ]; then
+            echo "::error::Repository secret SHOP_KNOWN_HOSTS is not set."
+            exit 1
+          fi
           mkdir -p ~/.ssh
-          printf '%s\n' "$SHOP_SSH_PRIVATE_KEY" > ~/.ssh/shop_key
+          printf '%s\n' "$SHOP_SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/shop_key
           chmod 600 ~/.ssh/shop_key
-          printf '%s\n' "$SHOP_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf '%s\n' "$SHOP_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
+          if ! ssh-keygen -y -f ~/.ssh/shop_key > /dev/null 2>&1; then
+            echo "::error::SHOP_SSH_PRIVATE_KEY is not a valid unencrypted private key."
+            exit 1
+          fi
           cat >> ~/.ssh/config <<EOF
           Host shop-server
             HostName $SHOP_HOST
@@ -113,6 +125,10 @@ jobs:
             ServerAliveInterval 15
           EOF
           chmod 600 ~/.ssh/config
+          if ! ssh -o BatchMode=yes shop-server 'run readlink /shop/current' > /dev/null; then
+            echo "::error::SSH connection to the shop server failed. Check SHOP_SSH_PRIVATE_KEY and SHOP_KNOWN_HOSTS."
+            exit 1
+          fi
 
       - name: Upload, activate, and verify
         run: |
