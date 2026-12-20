@@ -11,6 +11,7 @@ import PlaceholderImage from "@modules/common/icons/placeholder-image"
 import { Link } from "@i18n/navigation"
 import { Loader } from "@medusajs/icons"
 import { useLocale, useTranslations } from "next-intl"
+import { StarOrnament } from "@modules/common/components/ornaments"
 
 interface CheckoutItemListProps {
   cart: HttpTypes.StoreCart
@@ -53,20 +54,20 @@ function CheckoutItem({
   }
 
   return (
-    <div className="flex items-center justify-between gap-x-4">
-      <div className="flex items-center gap-x-4">
+    <div className="flex flex-col gap-3 py-4 small:flex-row small:items-center small:justify-between">
+      <div className="flex min-w-0 items-center gap-x-4">
         <Link
           href={`/products/${item.product_handle}`}
           className="flex-shrink-0"
         >
-          <div className="w-24 h-24 rounded-[6px] overflow-hidden bg-ui-bg-component shadow-elevation-card-rest flex items-center justify-center">
+          <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-xl bg-[#f2ebdc]">
             {imageUrl ? (
               <Image
                 src={imageUrl}
                 alt={item.product_title ?? ""}
-                width={96}
-                height={96}
-                className="w-full h-full object-cover object-center"
+                width={80}
+                height={80}
+                className="h-full w-full object-cover object-center"
               />
             ) : (
               <PlaceholderImage size={24} />
@@ -74,38 +75,39 @@ function CheckoutItem({
           </div>
         </Link>
 
-        <div className="flex flex-col h-24 py-1 justify-between">
-          <span className="txt-medium text-ui-fg-base">
+        <div className="flex min-w-0 flex-col gap-1">
+          <span className="text-[15px] font-semibold text-ui-fg-base">
             {item.product_title}
           </span>
           {variantTitle && (
-            <span className="txt-medium text-ui-fg-subtle">{variantTitle}</span>
+            <span className="txt-compact-small text-ui-fg-subtle">
+              {variantTitle}
+            </span>
           )}
-          <div className="flex items-end h-[22.4px]">
-            <DeleteButton id={item.id} data-testid="product-delete-button" />
-          </div>
+          <DeleteButton id={item.id} data-testid="product-delete-button" />
         </div>
       </div>
 
-      <div className="flex flex-col items-end justify-end h-24 py-1 flex-shrink-0 gap-2">
-        <span className="txt-medium-plus text-ui-fg-base">
-          {item.quantity > 1 ? `${item.quantity} x ${unitPrice}` : total}
+      <div className="flex items-center justify-between gap-4 small:flex-col small:items-end">
+        <span className="text-[15px] font-bold text-ui-fg-base">
+          {item.quantity > 1 ? `${item.quantity} × ${unitPrice}` : total}
         </span>
 
-        <div className="flex items-center justify-center gap-x-4 h-6 px-2 bg-ui-bg-component shadow-elevation-card-rest rounded-[6px]">
+        <div className="flex h-9 items-center gap-x-3 rounded-full border border-ui-border-base bg-[#fbf5e8] px-2">
           <button
             type="button"
             onClick={() =>
               item.quantity > 1 && changeQuantity(item.quantity - 1)
             }
             disabled={updating || item.quantity <= 1}
-            className="txt-compact-xlarge-plus text-ui-fg-subtle disabled:opacity-40 leading-none"
+            aria-label="-"
+            className="leading-none text-ui-fg-subtle disabled:opacity-40"
           >
             −
           </button>
-          <span className="txt-compact-xsmall-plus text-ui-fg-subtle min-w-[12px] text-center">
+          <span className="min-w-[16px] text-center text-sm font-semibold text-ui-fg-base">
             {updating ? (
-              <Loader className="w-3 h-3 animate-spin" />
+              <Loader className="h-3 w-3 animate-spin" />
             ) : (
               item.quantity
             )}
@@ -116,7 +118,8 @@ function CheckoutItem({
               item.quantity < maxQty && changeQuantity(item.quantity + 1)
             }
             disabled={updating || item.quantity >= maxQty}
-            className="txt-compact-xlarge-plus text-ui-fg-subtle disabled:opacity-40 leading-none"
+            aria-label="+"
+            className="leading-none text-ui-fg-subtle disabled:opacity-40"
           >
             +
           </button>
@@ -135,18 +138,23 @@ export default function CheckoutItemList({ cart }: CheckoutItemListProps) {
     : []
 
   return (
-    <div>
-      <h2 className="h2-docs mb-3">{t("orderComposition")}</h2>
-      <div className="flex flex-col">
-        {items.map((item, idx) => (
-          <div key={item.id}>
-            <CheckoutItem item={item} currencyCode={cart.currency_code} />
-            {idx < items.length - 1 && (
-              <div className="h-px bg-ui-border-base my-3" />
-            )}
-          </div>
+    <section className="rounded-[1.5rem] border border-store-gold/40 bg-[#fffdf7] p-5 small:p-7">
+      <h2 className="flex items-center gap-2.5 text-lg font-bold text-ui-fg-base">
+        <StarOrnament
+          className="h-5 w-5 shrink-0 text-store-gold-deep"
+          strokeWidth={2}
+        />
+        {t("itemsStep")}
+      </h2>
+      <div className="mt-2 flex flex-col divide-y divide-ui-border-base">
+        {items.map((item) => (
+          <CheckoutItem
+            key={item.id}
+            item={item}
+            currencyCode={cart.currency_code}
+          />
         ))}
       </div>
-    </div>
+    </section>
   )
 }

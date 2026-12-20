@@ -47,7 +47,14 @@ const StoreTemplate = async ({
 
       <div className="mb-8 lg:grid lg:grid-cols-[280px_1fr] lg:items-center">
         <div className="flex items-center justify-between">
-          <h1 className="h3-webs" data-testid="store-page-title">
+          <h1
+            className="flex items-center gap-3 h3-webs text-ui-fg-base text-2xl small:text-3xl"
+            data-testid="store-page-title"
+          >
+            <span
+              aria-hidden="true"
+              className="hidden h-8 w-1 rounded-full bg-gradient-to-b from-store-gold to-store-emerald-soft small:block"
+            />
             {t("Store.allProducts")}
           </h1>
           <MobileRefinement

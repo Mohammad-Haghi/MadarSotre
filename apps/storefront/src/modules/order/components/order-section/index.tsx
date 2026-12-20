@@ -17,7 +17,7 @@ const OrderSection = ({
   "data-testid": dataTestid,
 }: OrderSectionProps) => (
   <section
-    className="flex flex-col gap-y-4 border-t border-ui-border-base pt-6"
+    className="flex flex-col gap-y-4 rounded-[1.5rem] border border-store-gold/40 bg-[#fffdf7] p-5 small:p-7"
     data-testid={dataTestid}
   >
     {title && <h2 className="text-large-semi text-ui-fg-base">{title}</h2>}

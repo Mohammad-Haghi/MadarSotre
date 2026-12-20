@@ -5,7 +5,7 @@ import { Link } from "@i18n/navigation"
 import { getOptionValueHex, isColorOption } from "@lib/util/color-option"
 import Thumbnail from "../thumbnail"
 import PreviewPrice from "./price"
-import { getLocale } from "next-intl/server"
+import { getLocale, getTranslations } from "next-intl/server"
 
 export default async function ProductPreview({
   product,
@@ -29,7 +29,10 @@ export default async function ProductPreview({
   //   return null
   // }
 
-  const locale = await getLocale()
+  const [locale, t] = await Promise.all([
+    getLocale(),
+    getTranslations("ProductCard"),
+  ])
   const { cheapestPrice } = getProductPrice({
     product,
     locale,
@@ -57,51 +60,58 @@ export default async function ProductPreview({
       .flatMap((o) => o.values?.filter((v) => usedOptionValueIds.has(v.id)) ?? [])
       .filter((v) => getOptionValueHex(v) !== undefined) ?? []
 
+  const isOnSale =
+    cheapestPrice?.price_type === "sale" &&
+    Number(cheapestPrice.percentage_diff) > 0
+
   return (
-    <Link href={`/products/${product.handle}`} className="group">
+    <Link href={`/products/${product.handle}`} className="group block h-full">
       <div className="store-product-card" data-testid="product-wrapper">
-        <Thumbnail
-          thumbnail={product.thumbnail}
-          images={product.images}
-          alt={product.title ?? ""}
-          priority={priority}
-          fetchPriority={fetchPriority}
-          size="full"
-          isFeatured={isFeatured}
-        />
-        <div className="flex flex-col small:flex-row small:items-center small:justify-between txt-compact-medium mt-4 gap-y-1 min-w-0">
+        <div className="relative">
+          <Thumbnail
+            thumbnail={product.thumbnail}
+            images={product.images}
+            alt={product.title ?? ""}
+            priority={priority}
+            fetchPriority={fetchPriority}
+            size="full"
+            isFeatured={isFeatured}
+          />
+          {isOnSale && (
+            <span className="absolute start-3 top-3 rounded-full bg-store-clay px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
+              {t("saleBadge", { percent: cheapestPrice.percentage_diff })}
+            </span>
+          )}
+        </div>
+        <div className="flex min-w-0 flex-col gap-2 px-1.5 pb-1 pt-3.5">
           <Text
-            className="text-ui-fg-base break-words min-w-0"
+            className="break-words text-[15px] font-semibold leading-6 text-ui-fg-base min-w-0"
             data-testid="product-title"
           >
             {product.title}
           </Text>
-          <div className="flex items-center gap-x-2 shrink-0">
-            {cheapestPrice && <PreviewPrice price={cheapestPrice} />}
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex shrink-0 items-baseline gap-2">
+              {cheapestPrice && <PreviewPrice price={cheapestPrice} />}
+            </div>
+            <div className="flex min-w-0 items-center gap-x-2 overflow-hidden text-ui-tag-neutral-text txt-compact-2xsmall-plus">
+              {textOptions.length > 0 && (
+                <span className="truncate">{textOptions.join(" · ")}</span>
+              )}
+              {colorOptions.length > 0 && (
+                <span className="flex shrink-0 items-center gap-x-1.5">
+                  {colorOptions.map((color) => (
+                    <span
+                      key={color.id}
+                      title={color.value}
+                      className="inline-block size-3 rounded-full border border-ui-border-base"
+                      style={{ backgroundColor: getOptionValueHex(color) }}
+                    />
+                  ))}
+                </span>
+              )}
+            </div>
           </div>
-        </div>
-        <div className="hidden small:flex txt-compact-2xsmall-plus mt-1 justify-between text-ui-tag-neutral-text">
-          {textOptions.length > 0 && (
-            <div className="flex">
-              {textOptions.map((option) => (
-                <div key={option} className="first:ps-0 px-2">
-                  {option}
-                </div>
-              ))}
-            </div>
-          )}
-          {colorOptions.length > 0 && (
-            <div className="flex items-center gap-x-2">
-              {colorOptions.map((color) => (
-                <span
-                  key={color.id}
-                  title={color.value}
-                  className="size-3 rounded-full inline-block border border-ui-border-base"
-                  style={{ backgroundColor: getOptionValueHex(color) }}
-                />
-              ))}
-            </div>
-          )}
         </div>
       </div>
     </Link>

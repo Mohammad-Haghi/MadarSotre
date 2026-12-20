@@ -18,6 +18,7 @@ const ScrollLock = ({ enabled }: { enabled: boolean }) => {
 const sideMenuItems = [
   { key: "home" as const, href: "/" },
   { key: "store" as const, href: "/store" },
+  { key: "newArrivals" as const, href: "/collections/new" },
   { key: "account" as const, href: "/account" },
   { key: "cart" as const, href: "/cart" },
 ]
@@ -36,7 +37,7 @@ const SideMenu = () => {
                 <PopoverButton
                   aria-label={t("SideMenu.menuButton")}
                   data-testid="nav-menu-button"
-                  className="relative h-full flex gap-1 items-center transition-all ease-out duration-200 focus:outline-none hover:text-ui-fg-base txt-compact-xsmall"
+                  className="relative h-full flex gap-1 items-center transition-all ease-out duration-200 focus:outline-none text-ui-fg-subtle hover:text-ui-fg-base txt-compact-xsmall"
                 >
                   <BarsThree />
                 </PopoverButton>
@@ -44,7 +45,7 @@ const SideMenu = () => {
 
               {open && (
                 <div
-                  className="fixed inset-0 z-[50] bg-black/0 pointer-events-auto"
+                  className="fixed inset-0 z-[50] bg-black/50 pointer-events-auto"
                   onClick={close}
                   data-testid="side-menu-backdrop"
                 />
@@ -53,43 +54,53 @@ const SideMenu = () => {
               <Transition
                 show={open}
                 as={Fragment}
-                enter="transition ease-out duration-150"
-                enterFrom="opacity-0"
-                enterTo="opacity-100 backdrop-blur-2xl"
+                enter="transition ease-out duration-200"
+                enterFrom="opacity-0 -translate-x-4"
+                enterTo="opacity-100 translate-x-0"
                 leave="transition ease-in duration-150"
-                leaveFrom="opacity-100 backdrop-blur-2xl"
-                leaveTo="opacity-0"
+                leaveFrom="opacity-100 translate-x-0"
+                leaveTo="opacity-0 -translate-x-4"
               >
-                <PopoverPanel className="flex flex-col fixed inset-0 sm:end-auto sm:w-1/3 2xl:w-1/4 sm:min-w-min z-[51] text-sm text-ui-fg-on-color m-2 rounded-rounded backdrop-blur-2xl">
+                <PopoverPanel className="store-chrome fixed inset-y-0 start-0 z-[51] flex w-[85%] max-w-sm flex-col border-e border-store-gold/40 bg-store-emerald shadow-2xl">
                   <div
                     data-testid="nav-menu-popup"
-                    className="flex flex-col h-full bg-[rgba(3,7,18,0.5)] rounded-rounded justify-between p-6"
+                    className="relative flex h-full flex-col justify-between overflow-hidden p-6"
                   >
-                    <div className="flex justify-end" id="xmark">
-                      <button
-                        data-testid="close-menu-button"
-                        aria-label={t("Common.close")}
-                        onClick={close}
-                      >
-                        <XMark />
-                      </button>
+                    <div
+                      aria-hidden="true"
+                      className="store-hero-pattern pointer-events-none absolute inset-0 opacity-[0.07]"
+                    />
+                    <div className="relative">
+                      <div className="flex justify-end" id="xmark">
+                        <button
+                          data-testid="close-menu-button"
+                          aria-label={t("Common.close")}
+                          onClick={close}
+                          className="flex h-10 w-10 items-center justify-center rounded-full text-ui-fg-subtle transition-colors hover:bg-white/5 hover:text-ui-fg-base"
+                        >
+                          <XMark />
+                        </button>
+                      </div>
+                      <p className="mt-6 text-sm font-semibold text-store-gold-light">
+                        {SITE_NAME}
+                      </p>
+                      <ul className="mt-5 flex flex-col items-start gap-1">
+                        {sideMenuItems.map(({ key, href }) => (
+                          <li key={key} className="w-full">
+                            <Link
+                              href={href}
+                              className="block rounded-2xl px-4 py-3 text-2xl leading-10 text-ui-fg-base transition-colors hover:bg-white/5 hover:text-store-gold-light"
+                              onClick={close}
+                              data-testid={`${key}-link`}
+                            >
+                              {t(`SideMenu.items.${key}`)}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <ul className="flex flex-col gap-6 items-start justify-start">
-                      {sideMenuItems.map(({ key, href }) => (
-                        <li key={key}>
-                          <Link
-                            href={href}
-                            className="text-3xl leading-10 hover:text-ui-fg-disabled"
-                            onClick={close}
-                            data-testid={`${key}-link`}
-                          >
-                            {t(`SideMenu.items.${key}`)}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="flex flex-col gap-y-6">
-                      <Text className="flex justify-between txt-compact-small">
+                    <div className="relative flex flex-col gap-y-6">
+                      <Text className="flex justify-between txt-compact-small text-ui-fg-subtle">
                         {t("SideMenu.copyright", {
                           year: formatYear(),
                           siteName: SITE_NAME,

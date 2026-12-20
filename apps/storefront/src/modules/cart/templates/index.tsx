@@ -8,13 +8,13 @@ const CartTemplate = ({ cart }: { cart: HttpTypes.StoreCart | null }) => {
     <div className="overflow-x-hidden lg:py-10">
       <div className="content-container" data-testid="cart-container">
         {cart?.items?.length ? (
-          <div className="grid grid-cols-1 small:grid-cols-[7fr_5fr] min-h-[70vh] gap-x-20">
+          <div className="grid grid-cols-1 small:grid-cols-[7fr_5fr] min-h-[66vh] gap-x-12 large:gap-x-20">
             <div className="flex flex-col py-6 gap-y-6">
               <ItemsTemplate cart={cart} />
             </div>
             <div className="relative">
-              <div className="h-full flex flex-col py-6 gap-y-8">
-                <div className="sticky top-0">
+              <div className="h-full flex flex-col pb-8 gap-y-8">
+                <div className="sticky top-24">
                   {cart && cart.region && <Summary cart={cart} />}
                 </div>
               </div>

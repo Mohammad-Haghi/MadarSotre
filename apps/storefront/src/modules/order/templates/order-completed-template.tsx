@@ -50,6 +50,8 @@ export default async function OrderCompletedTemplate({
           <OrderDetails order={order} locale={locale} showStatus />
         </div>
 
+        <BankPayment order={order} />
+
         <OrderSection title={td("items")}>
           <Items order={order} />
         </OrderSection>
@@ -58,8 +60,7 @@ export default async function OrderCompletedTemplate({
           <OrderSummary order={order} />
         </OrderSection>
 
-        <BankPayment order={order} />
-      <OrderSection title={ts("heading")}>
+        <OrderSection title={ts("heading")}>
           <ShippingDetails order={order} />
         </OrderSection>
 

@@ -48,6 +48,8 @@ const OrderDetailsTemplate = async ({ order }: OrderDetailsTemplateProps) => {
         <OrderDetails order={order} showStatus showOrderNumber={false} />
       </div>
 
+      <BankPayment order={order} />
+
       <OrderSection title={t("items")}>
         <Items order={order} />
       </OrderSection>
@@ -56,7 +58,6 @@ const OrderDetailsTemplate = async ({ order }: OrderDetailsTemplateProps) => {
         <OrderSummary order={order} />
       </OrderSection>
 
-      <BankPayment order={order} />
       <OrderSection title={ts("heading")}>
         <ShippingDetails order={order} />
       </OrderSection>

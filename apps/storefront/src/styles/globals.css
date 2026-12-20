@@ -97,23 +97,63 @@ body {
   border-top: 1px solid #d8b875;
 }
 
+/* Eight-pointed star tile used behind the hero and the dedication band. */
+.store-hero-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e7c583' stroke-width='1'%3E%3Cpath d='M36 6l30 30-30 30L6 36z'/%3E%3Cpath d='M36 16l20 20-20 20-20-20z'/%3E%3Cpath d='M36 25l11 11-11 11-11-11z'/%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='1.8' fill='%23e7c583'/%3E%3C/svg%3E");
+  background-size: 72px 72px;
+}
+
+.store-soft-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23d8b875' stroke-width='1'%3E%3Cpath d='M32 6l26 26-26 26L6 32z'/%3E%3Cpath d='M32 18l14 14-14 14-14-14z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+.store-gold-text {
+  background: linear-gradient(105deg, #f8e7bd 0%, #e7c583 38%, #d8b875 62%, #f3ddab 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
 .store-product-card {
-  border: 1px solid var(--border-base);
-  border-radius: 1.5rem;
+  border: 1px solid rgb(216 184 117 / 45%);
+  border-radius: 1.35rem;
   background: var(--bg-base);
-  padding: 0.75rem;
+  padding: 0.65rem;
   height: 100%;
-  transition: border-color 180ms ease, box-shadow 180ms ease;
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
 }
 
 .group:hover .store-product-card,
 .group:focus-visible .store-product-card {
   border-color: #bc9b5c;
-  box-shadow: 0 8px 24px rgb(7 62 54 / 8%);
+  box-shadow: 0 18px 40px -22px rgb(7 62 54 / 50%);
+  transform: translateY(-4px);
+}
+
+.store-pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-strong);
+  padding: 0.5rem 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--fg-interactive);
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.store-pill-link:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-interactive);
+  color: var(--fg-interactive-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .store-product-card { transition: none; }
+  .group:hover .store-product-card { transform: none; }
 }
 
 @layer utilities {

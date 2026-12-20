@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { getLocale, getTranslations } from "next-intl/server"
 
-import ContentPage from "@modules/common/components/content-page"
+import ContentPage, { type ContentSection } from "@modules/common/components/content-page"
 import { buildAlternates } from "@lib/util/alternates"
 import { pageTitle } from "@lib/util/page-title"
 
@@ -18,10 +18,17 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-// The copy is a placeholder. Rewrite `Metadata.returns` in `messages/*.json`
-// with your own before you go live.
 export default async function ReturnsPage() {
-  const t = await getTranslations("Metadata.returns")
+  const [t, tc] = await Promise.all([
+    getTranslations("Metadata.returns"),
+    getTranslations("ContentPages"),
+  ])
 
-  return <ContentPage title={t("title")} description={t("description")} />
+  return (
+    <ContentPage
+      title={t("title")}
+      description={t("description")}
+      sections={tc.raw("returns.items") as ContentSection[]}
+    />
+  )
 }

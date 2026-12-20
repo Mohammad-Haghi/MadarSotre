@@ -28,26 +28,29 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals }) => {
     discount_subtotal,
   } = totals
 
+  const rowClass = "flex items-center justify-between gap-4"
+  const valueClass = "text-ui-fg-base"
+
   return (
-    <div>
-      <div className="flex flex-col txt-medium text-ui-fg-subtle">
-        <div className="flex items-center justify-between">
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-2.5 text-sm text-ui-fg-subtle">
+        <div className={rowClass}>
           <span>{t("subtotal")}</span>
-          <span data-testid="cart-subtotal" data-value={item_subtotal || 0}>
+          <span className={valueClass} data-testid="cart-subtotal" data-value={item_subtotal || 0}>
             {convertToLocale({ amount: item_subtotal ?? 0, currency_code, locale })}
           </span>
         </div>
-        <div className="flex items-center justify-between">
+        <div className={rowClass}>
           <span>{t("shipping")}</span>
-          <span data-testid="cart-shipping" data-value={shipping_subtotal || 0}>
+          <span className={valueClass} data-testid="cart-shipping" data-value={shipping_subtotal || 0}>
             {convertToLocale({ amount: shipping_subtotal ?? 0, currency_code, locale })}
           </span>
         </div>
         {!!discount_subtotal && (
-          <div className="flex items-center justify-between">
+          <div className={rowClass}>
             <span>{t("discount")}</span>
             <span
-              className="text-ui-fg-interactive"
+              className="font-semibold text-store-emerald-soft"
               data-testid="cart-discount"
               data-value={discount_subtotal || 0}
             >
@@ -60,18 +63,18 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals }) => {
             </span>
           </div>
         )}
-        <div className="flex justify-between">
-          <span className="flex gap-x-1 items-center ">{t("taxes")}</span>
-          <span data-testid="cart-taxes" data-value={tax_total || 0}>
+        <div className={rowClass}>
+          <span>{t("taxes")}</span>
+          <span className={valueClass} data-testid="cart-taxes" data-value={tax_total || 0}>
             {convertToLocale({ amount: tax_total ?? 0, currency_code, locale })}
           </span>
         </div>
       </div>
-      <div className="h-px w-full border-b border-gray-200 my-3" />
-      <div className="flex items-center justify-between text-ui-fg-base txt-medium ">
-        <span>{t("total")}</span>
+      <div className="h-px w-full bg-ui-border-base" />
+      <div className="flex items-center justify-between gap-4 text-ui-fg-base">
+        <span className="text-base font-bold">{t("total")}</span>
         <span
-          className="txt-xlarge-plus"
+          className="text-xl font-extrabold text-store-emerald"
           data-testid="cart-total"
           data-value={total || 0}
         >

@@ -33,21 +33,27 @@ export default async function Profile() {
   return (
     <div className="w-full" data-testid="profile-page-wrapper">
       <AccountPageHeader heading={t("heading")} description={t("description")} />
-      <div className="flex flex-col gap-y-8 w-full">
-        <ProfileName customer={customer} />
-        <Divider />
-        <ProfileEmail customer={customer} />
-        <Divider />
-        <ProfilePhone customer={customer} />
-        <Divider />
-        {/* <ProfilePassword customer={customer} />
-        <Divider /> */}
-        <ProfileBillingAddress customer={customer} regions={regions} />
+      <div className="flex w-full flex-col gap-4">
+        <ProfileSection>
+          <ProfileName customer={customer} />
+        </ProfileSection>
+        <ProfileSection>
+          <ProfileEmail customer={customer} />
+        </ProfileSection>
+        <ProfileSection>
+          <ProfilePhone customer={customer} />
+        </ProfileSection>
+        {/* <ProfilePassword customer={customer} /> */}
+        <ProfileSection>
+          <ProfileBillingAddress customer={customer} regions={regions} />
+        </ProfileSection>
       </div>
     </div>
   )
 }
 
-const Divider = () => {
-  return <div className="w-full h-px bg-gray-200" />
-}
+const ProfileSection = ({ children }: { children: React.ReactNode }) => (
+  <div className="rounded-[1.35rem] border border-store-gold/40 bg-[#fffdf7] px-5 py-5 small:px-7">
+    {children}
+  </div>
+)

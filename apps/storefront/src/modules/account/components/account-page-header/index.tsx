@@ -12,9 +12,15 @@ const AccountPageHeader = ({
   description,
   children,
 }: AccountPageHeaderProps) => (
-  <div className="mb-8 flex flex-col gap-y-2">
+  <div className="mb-7 flex flex-col gap-2">
     <div className="flex flex-wrap items-center justify-between gap-4">
-      <h1 className="text-2xl-semi text-ui-fg-base">{heading}</h1>
+      <h1 className="flex items-center gap-3 text-2xl font-extrabold text-ui-fg-base">
+        <span
+          aria-hidden="true"
+          className="hidden h-8 w-1 rounded-full bg-gradient-to-b from-store-gold to-store-emerald-soft small:block"
+        />
+        {heading}
+      </h1>
       {children}
     </div>
     {description && (

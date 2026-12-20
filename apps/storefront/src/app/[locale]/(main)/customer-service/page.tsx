@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { getLocale, getTranslations } from "next-intl/server"
 
 import ContentPage from "@modules/common/components/content-page"
+import { StarOrnament } from "@modules/common/components/ornaments"
 import { buildAlternates } from "@lib/util/alternates"
 import { pageTitle } from "@lib/util/page-title"
 
@@ -23,8 +24,6 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-// The copy is a placeholder. Rewrite `Metadata.customerService` and
-// `ContentPages.faq` in `messages/*.json` with your own before you go live.
 export default async function CustomerServicePage() {
   const [t, tc] = await Promise.all([
     getTranslations("Metadata.customerService"),
@@ -34,11 +33,20 @@ export default async function CustomerServicePage() {
 
   return (
     <ContentPage title={t("title")} description={t("description")}>
-      <dl className="flex flex-col gap-y-4">
+      <dl className="flex flex-col gap-4">
         {faq.map((entry) => (
-          <div key={entry.question}>
-            <dt className="text-large-semi text-ui-fg-base">{entry.question}</dt>
-            <dd className="text-base-regular text-ui-fg-subtle">
+          <div
+            key={entry.question}
+            className="rounded-[1.35rem] border border-store-gold/40 bg-[#fffdf7] px-6 py-6 small:px-8"
+          >
+            <dt className="flex items-center gap-2.5 text-lg font-bold text-ui-fg-base">
+              <StarOrnament
+                className="h-5 w-5 shrink-0 text-store-gold-deep"
+                strokeWidth={2}
+              />
+              {entry.question}
+            </dt>
+            <dd className="mt-3 ps-[1.875rem] text-[15px] leading-8 text-ui-fg-subtle">
               {entry.answer}
             </dd>
           </div>

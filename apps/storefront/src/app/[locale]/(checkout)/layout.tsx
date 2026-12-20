@@ -5,7 +5,7 @@ import { ArrowLeft, UserMini } from "@medusajs/icons"
 import { Link } from "@i18n/navigation"
 import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
-import PoweredBy from "@modules/layout/components/powered-by"
+import BrandMark from "@modules/layout/components/brand-mark"
 import { NOINDEX } from "@lib/util/robots"
 
 export const metadata: Metadata = {
@@ -24,17 +24,17 @@ export default async function CheckoutLayout({
 
   return (
     <div className="min-h-screen bg-ui-bg-base flex flex-col">
-      <header className="store-chrome border-b border-ui-border-base bg-ui-bg-base sticky top-0 z-40">
-        <div className="flex items-center content-container py-3 h-16">
+      <header className="store-chrome sticky top-0 z-40 border-b border-store-gold/35">
+        <div className="content-container flex h-16 items-center">
           <div className="flex flex-1 items-center">
             <Link
               href="/cart"
-              className="flex items-center gap-x-2 txt-compact-medium-plus text-ui-fg-subtle hover:text-ui-fg-base transition-colors"
+              className="flex items-center gap-x-2 txt-compact-medium-plus text-ui-fg-subtle transition-colors hover:text-ui-fg-base"
               data-testid="back-to-cart-link"
             >
               <ArrowLeft className="rtl:rotate-180" />
               <span className="hidden sm:inline">{t("backToCart")}</span>
-              <span className="sm:hidden font-semibold uppercase whitespace-nowrap">
+              <span className="whitespace-nowrap font-semibold sm:hidden">
                 {SITE_NAME}
               </span>
             </Link>
@@ -42,24 +42,25 @@ export default async function CheckoutLayout({
 
           <Link
             href="/"
-            className="hidden sm:block shrink-0 txt-compact-medium font-semibold text-ui-fg-subtle uppercase hover:text-ui-fg-base transition-colors"
+            className="hidden shrink-0 sm:block"
+            aria-label={SITE_NAME}
             data-testid="store-link"
           >
-            {SITE_NAME}
+            <BrandMark textClassName="text-ui-fg-base" />
           </Link>
 
           <div className="flex flex-1 items-center justify-end">
             {customer ? (
-              <div className="flex items-center gap-x-1 txt-compact-medium text-ui-fg-subtle">
+              <div className="flex items-center gap-x-1.5 txt-compact-medium text-ui-fg-subtle">
                 <UserMini />
-                <span className="text-xs truncate hidden md:block">
+                <span className="hidden max-w-[180px] truncate text-xs md:block">
                   {customer.email}
                 </span>
               </div>
             ) : (
               <Link
                 href="/account"
-                className="txt-compact-medium text-ui-fg-base hover:text-ui-fg-subtle transition-colors"
+                className="txt-compact-medium text-ui-fg-base transition-colors hover:text-store-gold-light"
               >
                 {t("signIn")}
               </Link>
@@ -72,27 +73,28 @@ export default async function CheckoutLayout({
         {children}
       </main>
 
-      <footer className="border-t border-ui-border-base bg-ui-bg-base">
-        <div className="flex flex-col items-center gap-2 content-container py-4 text-center lg:hidden">
-          <Link href="/shipping" className="text-base font-light text-ui-fg-subtle hover:text-ui-fg-base transition-colors">
-            {t("shippingLink")}
-          </Link>
-          <Link href="/returns" className="text-base font-light text-ui-fg-subtle hover:text-ui-fg-base transition-colors">
-            {t("returnsLink")}
-          </Link>
-          <span className="text-base font-light text-ui-fg-subtle">
+      <footer className="border-t border-store-gold/25 bg-[#fbf5e8]">
+        <div className="content-container flex flex-col items-center gap-3 py-5 text-center small:flex-row small:justify-between small:text-start">
+          <span className="flex items-center gap-4 text-sm text-ui-fg-subtle">
+            <Link
+              href="/shipping"
+              className="transition-colors hover:text-ui-fg-base"
+            >
+              {t("shippingLink")}
+            </Link>
+            <Link
+              href="/returns"
+              className="transition-colors hover:text-ui-fg-base"
+            >
+              {t("returnsLink")}
+            </Link>
+          </span>
+          <span className="text-xs text-ui-fg-muted">
             {t("copyright", {
               year: formatYear(),
               siteName: SITE_NAME,
             })}
           </span>
-        </div>
-
-        <div className="hidden lg:flex items-center justify-between content-container gap-2 h-16">
-          <span className="txt-compact-medium font-semibold text-ui-fg-subtle uppercase">
-            {SITE_NAME}
-          </span>
-          <PoweredBy />
         </div>
       </footer>
     </div>

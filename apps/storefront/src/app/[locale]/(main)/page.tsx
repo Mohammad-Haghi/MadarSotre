@@ -23,15 +23,15 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function Home() {
   // Nothing is awaited before <Hero />: the LCP element is the hero <h1>, and
   // any await here holds back the whole document body, which shows up as LCP
-  // "element render delay". The product rail streams in behind a boundary.
+  // "element render delay". The product rails stream in behind a boundary.
   return (
     <>
       <Hero />
-      <div className="py-12">
+      <div className="pb-6 small:pb-12">
         <ul className="flex flex-col gap-x-6">
           <Suspense
             fallback={
-              <li className="content-container py-12 small:py-24">
+              <li className="content-container py-14 small:py-20">
                 <SkeletonProductGrid numberOfProducts={4} />
               </li>
             }

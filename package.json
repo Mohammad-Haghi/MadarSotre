@@ -31,7 +31,10 @@
     }
   },
   "devDependencies": {
-    "turbo": "^2.0.14",
-    "prettier": "^3.2.5"
+    "prettier": "^3.2.5",
+    "turbo": "^2.0.14"
+  },
+  "dependencies": {
+    "pnpm": "^12.30.1"
   }
 }

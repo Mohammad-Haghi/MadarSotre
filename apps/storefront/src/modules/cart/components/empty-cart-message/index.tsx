@@ -1,24 +1,31 @@
 import { getTranslations } from "next-intl/server"
-import { Heading, Text } from "@medusajs/ui"
 
-import InteractiveLink from "@modules/common/components/interactive-link"
+import { Link } from "@i18n/navigation"
+import { StarOrnament } from "@modules/common/components/ornaments"
 
 const EmptyCartMessage = async () => {
   const t = await getTranslations("Cart")
   return (
-    <div className="py-48 px-2 flex flex-col justify-center items-start" data-testid="empty-cart-message">
-      <Heading
-        level="h1"
-        className="flex flex-row text-3xl-regular gap-x-2 items-baseline"
-      >
-        {t("heading")}
-      </Heading>
-      <Text className="text-base-regular mt-4 mb-6 max-w-[32rem]">
+    <div
+      className="mx-auto my-10 flex max-w-xl flex-col items-center rounded-[1.75rem] border border-store-gold/40 bg-[#fffdf7] px-6 py-14 text-center shadow-[0_24px_50px_-34px_rgba(7,62,54,0.35)] small:my-16 small:px-10"
+      data-testid="empty-cart-message"
+    >
+      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-store-emerald text-store-gold-light">
+        <StarOrnament className="h-8 w-8" />
+      </span>
+      <h1 className="mt-6 text-2xl font-extrabold leading-[1.6] text-ui-fg-base">
+        {t("emptyTitle")}
+      </h1>
+      <p className="mt-3 max-w-md text-[15px] leading-8 text-ui-fg-subtle">
         {t("emptyMessage")}
-      </Text>
-      <div>
-        <InteractiveLink href="/store">{t("exploreProducts")}</InteractiveLink>
-      </div>
+      </p>
+      <Link
+        href="/store"
+        className="mt-7 inline-flex min-h-[3.25rem] items-center justify-center gap-3 rounded-full bg-gradient-to-l from-store-gold to-store-gold-soft px-8 py-3.5 text-[15px] font-bold text-[#0b3b33] shadow-[0_14px_34px_-14px_rgba(216,184,117,0.75)] transition hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-gold-soft"
+        data-testid="empty-cart-cta"
+      >
+        {t("exploreProducts")}
+      </Link>
     </div>
   )
 }

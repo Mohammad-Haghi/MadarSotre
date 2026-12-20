@@ -109,29 +109,24 @@ export async function GET() {
   const lines: string[] = [
     `# ${SITE_NAME}`,
     "",
-    "> Live demo of the Gorgo Medusa DTC Starter — an open-source, production-ready",
-    "> direct-to-consumer storefront built on Next.js 15 (App Router) and Medusa 2.",
-    "> The catalog is seeded demo data: orders placed here are not fulfilled and no",
-    "> payment is actually taken.",
+    "> Persian online shop for home and lifestyle products, dedicated to the memory",
+    "> of Hazrat Fatemeh Zahra (s). The storefront is Persian only, right to left,",
+    "> priced in Iranian rial and ships within Iran.",
     "",
-    "The demo exists to show what the starter ships with: a conversion-tuned modal",
-    "checkout with address autocomplete, a searchable and filterable",
-    `catalog, ${locales.length} languages, transactional email templates, on-demand cache`,
-    "revalidation on catalog changes, and an Integration Module for managing payment",
-    "and delivery provider settings from the Medusa Admin.",
+    "Orders use courier delivery or in-store pickup. Payment is arranged after the",
+    "order is placed: the customer transfers the amount and uploads the receipt in",
+    "the account area for approval.",
     "",
     "Pages are served per locale under `/{locale}/…`. The links below omit the",
     "locale, so they resolve to the language negotiated from the request; add a",
-    "locale prefix to pin one.",
-    "Interface and catalog are both translated, so the same product reads in the",
-    "language of the URL. Cart, checkout and account pages are deliberately absent",
-    "from this file: they are per-session and disallowed in robots.txt.",
+    "locale prefix to pin one. Cart, checkout and account pages are deliberately",
+    "absent from this file: they are per-session and disallowed in robots.txt.",
     "",
     ...section("Browse", [
       listItem(
         "Home",
         url(""),
-        "Landing page describing the starter, with featured collections"
+        "Dedication and featured collections"
       ),
       listItem(
         "All products",
@@ -139,22 +134,13 @@ export async function GET() {
         "Full catalog with search, filtering and sorting"
       ),
     ]),
-    ...section("Project", [
-      listItem(
-        "Source code",
-        "https://github.com/gorgojs/medusa-dtc-starter",
-        "The starter this demo runs on — setup, configuration and deployment"
-      ),
-      listItem(
-        "Gorgo",
-        "https://gorgojs.com",
-        "Medusa plugins and integrations"
-      ),
-      listItem(
-        "Documentation",
-        "https://docs.gorgojs.com",
-        "Docs for the integrations and tools used by this storefront"
-      ),
+    ...section("Shop", [
+      listItem("Customer service", url("/customer-service"), "Frequently asked questions"),
+      listItem("Shipping", url("/shipping"), "Delivery methods and shipping cost"),
+      listItem("Returns and exchanges", url("/returns"), "How to return or exchange an item"),
+      listItem("Contact", url("/contact"), "How to reach the shop and track an order"),
+      listItem("Privacy policy", url("/privacy"), "How personal data is handled"),
+      listItem("Terms of use", url("/terms"), "Terms of ordering from the shop"),
     ]),
     ...section("Optional", [
       ...locales.map((locale) =>

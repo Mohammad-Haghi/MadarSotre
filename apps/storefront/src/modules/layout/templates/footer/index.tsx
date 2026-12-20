@@ -5,7 +5,16 @@ import { listCategories } from "@lib/data/categories"
 import { listCollections } from "@lib/data/collections"
 import { SITE_NAME } from "@lib/util/env"
 
-import PoweredBy from "@modules/layout/components/powered-by"
+import BrandMark from "@modules/layout/components/brand-mark"
+import { StarOrnament } from "@modules/common/components/ornaments"
+
+const infoLinks = [
+  { key: "orders", href: "/account/orders" },
+  { key: "shipping", href: "/shipping" },
+  { key: "returns", href: "/returns" },
+  { key: "privacy", href: "/privacy" },
+  { key: "terms", href: "/terms" },
+] as const
 
 export default async function Footer() {
   const t = await getTranslations("Footer")
@@ -15,22 +24,27 @@ export default async function Footer() {
   )
   const { collections } = await listCollections()
 
+  const linkClass =
+    "txt-compact-medium text-ui-fg-subtle transition-colors hover:text-store-gold-light"
+
   return (
     <footer className="store-chrome store-footer w-full">
       <div className="content-container flex flex-col w-full">
-        <div className="flex flex-col gap-y-8 md:flex-row md:items-start md:justify-between py-10 lg:py-20">
-          <div>
-            <Link
-              href="/"
-              className="txt-compact-medium-plus text-ui-fg-subtle hover:text-ui-fg-base uppercase transition-colors"
-            >
-              {SITE_NAME}
+        <div className="flex flex-col gap-y-10 py-12 lg:flex-row lg:items-start lg:justify-between lg:py-16">
+          <div className="flex max-w-xs flex-col gap-4">
+            <Link href="/" className="inline-flex" aria-label={SITE_NAME}>
+              <BrandMark textClassName="text-ui-fg-base" />
             </Link>
+            <p className="txt-compact-medium leading-7 text-ui-fg-subtle">
+              {t("tagline")}
+            </p>
+            <StarOrnament className="h-7 w-7 text-store-gold" />
           </div>
-          <div className="grid grid-cols-1 gap-y-8 sm:grid-cols-3 gap-x-10 md:gap-x-16">
+
+          <div className="grid grid-cols-1 gap-x-12 gap-y-8 xsmall:grid-cols-2 sm:grid-cols-3 md:gap-x-16">
             {topLevelCategories?.length > 0 && (
               <div className="flex flex-col gap-y-3">
-                <span className="txt-medium-plus text-ui-fg-base font-medium">
+                <span className="txt-medium-plus font-bold text-ui-fg-base">
                   {t("categoriesHeading")}
                 </span>
                 <ul className="flex flex-col gap-y-2">
@@ -38,7 +52,7 @@ export default async function Footer() {
                     <li key={category.id}>
                       <Link
                         href={`/categories/${category.handle}`}
-                        className="txt-compact-medium text-ui-fg-subtle hover:text-ui-fg-base transition-colors"
+                        className={linkClass}
                       >
                         {category.name}
                       </Link>
@@ -50,7 +64,7 @@ export default async function Footer() {
 
             {collections?.length > 0 && (
               <div className="flex flex-col gap-y-3">
-                <span className="txt-medium-plus text-ui-fg-base font-medium">
+                <span className="txt-medium-plus font-bold text-ui-fg-base">
                   {t("collectionsHeading")}
                 </span>
                 <ul className="flex flex-col gap-y-2">
@@ -58,7 +72,7 @@ export default async function Footer() {
                     <li key={collection.id}>
                       <Link
                         href={`/collections/${collection.handle}`}
-                        className="txt-compact-medium text-ui-fg-subtle hover:text-ui-fg-base transition-colors"
+                        className={linkClass}
                       >
                         {collection.title}
                       </Link>
@@ -69,65 +83,31 @@ export default async function Footer() {
             )}
 
             <div className="flex flex-col gap-y-3">
-              <span className="txt-medium-plus text-ui-fg-base font-medium">
-                {t("infoHeading")}
+              <span className="txt-medium-plus font-bold text-ui-fg-base">
+                {t("linksHeading")}
               </span>
               <ul className="flex flex-col gap-y-2">
-                <li>
-                  <a
-                    href="https://gorgojs.com"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="txt-compact-medium text-ui-fg-subtle hover:text-ui-fg-base transition-colors"
-                  >
-                    Gorgo
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/gorgojs/medusa-dtc-starter"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="txt-compact-medium text-ui-fg-subtle hover:text-ui-fg-base transition-colors"
-                  >
-                    {t("sourceCode")}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://docs.gorgojs.com/tools/medusa-dtc-starter"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="txt-compact-medium text-ui-fg-subtle hover:text-ui-fg-base transition-colors"
-                  >
-                    {t("starterDocs")}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://docs.medusajs.com/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="txt-compact-medium text-ui-fg-subtle hover:text-ui-fg-base transition-colors"
-                  >
-                    {t("medusaDocs")}
-                  </a>
-                </li>
+                {infoLinks.map(({ key, href }) => (
+                  <li key={key}>
+                    <Link href={href} className={linkClass}>
+                      {t(key)}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="border-t border-ui-border-base w-full">
-        <div className="content-container flex w-full mb-6 justify-between items-center pt-4 text-ui-fg-muted">
+      <div className="border-t border-store-gold/20 w-full">
+        <div className="content-container flex w-full items-center justify-between gap-4 pb-6 pt-4 text-ui-fg-muted">
           <span className="txt-medium">
             {t("copyright", {
               year: formatYear(),
               siteName: SITE_NAME,
             })}
           </span>
-          <PoweredBy className="hidden lg:flex" />
         </div>
       </div>
     </footer>
