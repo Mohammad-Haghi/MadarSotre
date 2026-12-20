@@ -66,7 +66,8 @@ jobs:
 
       - name: Build storefront
         env:
-          NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY }}
+          # Publishable keys are safe to ship in the browser bundle; the secret overrides this default.
+          NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY || 'pk_ceee6d1b4553cdf4dd114662c2f847c88055650f28b0b6ad0162adc611b36646' }}
           NEXT_PUBLIC_MEDUSA_BACKEND_URL: https://shop.ebadollah.com/medusa
           NEXT_PUBLIC_BASE_URL: https://shop.ebadollah.com
           NEXT_PUBLIC_SITE_NAME: "فروشگاه عبادالله"
